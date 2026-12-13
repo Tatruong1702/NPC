@@ -1,0 +1,1673 @@
+:root {
+    --bg-left: #65322e;
+    --bg-mid: #864c47;
+    --bg-right: #b5847d;
+    --crimson: #b82530;
+    --gold: #f4cf6a;
+    --paper: #f2efea;
+    --paper-shade: #d9d6cf;
+    --inside-left: #919191;
+    --inside-left-dark: #747474;
+    --ink: #273742;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    min-height: 100dvh;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #ffffff;
+    background: var(--bg-left);
+}
+
+/* =====================================
+   WARM CHRISTMAS BACKGROUND ARTWORK
+===================================== */
+
+.christmas-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #844e46;
+}
+
+.scene-artwork {
+    position: absolute;
+    inset: -3%;
+    background: url('christmas-bg.jpg') center center / cover no-repeat;
+    transition: transform 0.2s ease-out;
+}
+
+.scene-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 52%, rgba(36, 14, 12, 0.22) 100%);
+}
+
+.glow-stars {
+    position: absolute;
+    inset: 0;
+}
+
+.glow-star {
+    position: absolute;
+    color: #ffe999;
+    text-shadow: 0 0 12px rgba(255, 230, 130, 0.85);
+    animation: starPulse var(--dur, 2.8s) ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 0.95; transform: scale(1.2); }
+}
+
+/* =====================================
+   CANVAS LAYERS
+===================================== */
+
+#snowCanvas,
+#fireworkCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#snowCanvas {
+    z-index: 4;
+}
+
+#fireworkCanvas {
+    z-index: 8;
+}
+
+/* =====================================
+   ROTATE PHONE PROMPT
+===================================== */
+
+.rotate-prompt {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(244, 207, 106, 0.12), transparent 24%),
+        linear-gradient(160deg, #4a2622, #261210);
+}
+
+.rotate-prompt p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff2ca;
+}
+
+.rotate-prompt span {
+    max-width: 280px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.rotate-phone-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(244, 207, 106, 0.75);
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 30px;
+    animation: rotateHint 2.2s ease-in-out infinite;
+}
+
+.rotate-view-btn {
+    margin-top: 8px;
+    border-color: rgba(244, 207, 106, 0.65);
+    color: #fff2ca;
+}
+
+.fullscreen-btn {
+    white-space: nowrap;
+}
+
+@keyframes rotateHint {
+    0%, 35% { transform: rotate(0deg); }
+    65%, 100% { transform: rotate(90deg); }
+}
+
+/* =====================================
+   HEADER CONTROLS
+===================================== */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.top-bar > * {
+    pointer-events: auto;
+}
+
+.brand {
+    display: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255, 242, 200, 0.9);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+#fireworkBtn,
+#fullscreenButton,
+#customizeBtn,
+#closeButton {
+    display: none !important;
+}
+
+.pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(54, 24, 22, 0.62);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    background: rgba(78, 34, 30, 0.8);
+}
+
+.music-btn {
+    justify-content: center;
+    gap: 0;
+    padding: 8px 10px;
+}
+
+#musicText {
+    display: none;
+}
+
+.pill-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.close-card-top {
+    background: rgba(18, 18, 18, 0.72);
+}
+
+.music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+}
+
+.music-bars i {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gold);
+}
+
+.music-bars i:nth-child(2) { height: 9px; }
+.music-bars i:nth-child(3) { height: 6px; }
+
+.music-btn.playing .music-bars i {
+    animation: eqBar 0.65s ease-in-out infinite alternate;
+}
+.music-btn.playing .music-bars i:nth-child(2) { animation-delay: 0.2s; }
+.music-btn.playing .music-bars i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes eqBar {
+    from { height: 3px; }
+    to { height: 12px; }
+}
+
+/* =====================================
+   3D FOLDING BOOK CHRISTMAS CARD
+===================================== */
+
+.card-stage {
+    position: relative;
+    z-index: 3;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 20px 28px;
+}
+
+.book-card-scene {
+    perspective: 1800px;
+    -webkit-perspective: 1800px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-card {
+    position: relative;
+    width: clamp(260px, 28vw, 335px);
+    height: clamp(360px, 39vw, 455px);
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    cursor: pointer;
+    outline: none;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-card:hover:not(.open) {
+    transform: translateY(-6px) rotateX(3deg) rotateY(-6deg);
+}
+
+.book-card.open {
+    cursor: default;
+    transform: translateX(48%) rotate(-8deg) rotateX(4deg) rotateY(-4deg);
+}
+
+/* Front Cover Leaf (hinges on left spine!) */
+.book-front-leaf {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transform: translateZ(4px) rotateY(0deg);
+    -webkit-transform: translateZ(4px) rotateY(0deg);
+    transition: transform 1.05s cubic-bezier(0.32, 0.88, 0.36, 1);
+}
+
+.book-card.open .book-front-leaf {
+    transform: translateZ(1px) rotateY(-180deg);
+    -webkit-transform: translateZ(1px) rotateY(-180deg);
+    z-index: 2;
+}
+
+.book-cover-front,
+.book-cover-inside {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 3px;
+}
+
+/* Outside Cover */
+.book-cover-front {
+    background: linear-gradient(160deg, #f7f4f0 0%, #eae6df 100%);
+    box-shadow:
+        4px 4px 0 #c6c3bc,
+        7px 7px 0 #aeaba4,
+        0 24px 54px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.cover-decor {  
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+.cover-center {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.46), transparent 72%);
+}
+
+.cover-side-ornaments {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.cover-merry {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #4f585e;
+    margin-bottom: 2px;
+}
+
+.cover-christmas {
+    font-family: 'Dancing Script', Georgia, serif;
+    font-size: clamp(46px, 5vw, 58px);
+    font-weight: 700;
+    color: var(--crimson);
+    line-height: 1.05;
+    text-shadow: 0 2px 6px rgba(184, 37, 48, 0.14);
+}
+
+.cover-title-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: min(132px, 52%);
+    margin: 8px 0 2px;
+    color: #b48b4e;
+}
+
+.cover-title-rule i {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+}
+
+.cover-title-rule i:last-child {
+    transform: scaleX(-1);
+}
+
+.cover-title-rule b {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: 0 0 7px rgba(199, 157, 83, 0.55);
+}
+
+.cover-to {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    padding: 5px 12px;
+    border: 1px solid rgba(180, 139, 78, 0.42);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.52);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.32);
+    font-size: 12px;
+    color: #5b6369;
+}
+
+.cover-to::before,
+.cover-to::after {
+    color: #b48b4e;
+    content: "\2727";
+    font-size: 9px;
+}
+
+.cover-to strong {
+    color: #9f202a;
+    overflow-wrap: anywhere;
+}
+
+.cover-tap-hint {
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: #8c847c;
+    letter-spacing: 0.4px;
+    opacity: 0.9;
+}
+
+.cover-tap-hint::before {
+    display: block;
+    width: 34px;
+    height: 1px;
+    margin: 0 auto 6px;
+    background: linear-gradient(90deg, transparent, rgba(180, 139, 78, 0.65), transparent);
+    content: "";
+}
+
+.cover-flake {
+    position: absolute;
+    color: #6a747c;
+    font-size: 20px;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.cover-flake.cover-spark::before {
+    color: #bd9659;
+    content: "\2726";
+    font-size: 12px;
+    text-shadow: 0 0 7px rgba(189, 150, 89, 0.58);
+}
+
+.cover-flake.red {
+    color: #c23540;
+    font-size: 14px;
+}
+
+.cover-flake.f1 { top: 8%; left: 13%; font-size: 26px; }
+.cover-flake.f2 { top: 20%; right: 16%; }
+.cover-flake.f3 { bottom: 16%; right: 13%; font-size: 24px; }
+.cover-flake.f4 { bottom: 18%; left: 22%; }
+
+.cover-curl {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #d7d2ca 50%, #bcb5ab 52%, #f4f1ec 100%);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    opacity: 0.85;
+}
+
+/* Inside Left Page */
+.book-cover-inside {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.75), transparent 58%),
+        linear-gradient(135deg, #f8edda 0%, #ead6b6 100%);
+    box-shadow:
+        inset -16px 0 32px rgba(116, 73, 36, 0.14),
+        -8px 18px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inside-left-ornament {
+    text-align: center;
+    color: #806344;
+}
+
+.inside-left-ornament.photo-keepsake {
+    position: relative;
+    width: 80%;
+    height: 80%;
+    overflow: hidden;
+    border: 1px solid #d5b77b;
+    border-radius: 5px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.8), transparent 55%),
+        #ead8b8;
+    box-shadow:
+        0 10px 24px rgba(91, 52, 28, 0.2),
+        inset 0 0 0 1px rgba(177, 127, 60, 0.36),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.inside-left-ornament.photo-keepsake::before,
+.inside-left-ornament.photo-keepsake::after {
+    position: absolute;
+    inset: 9px;
+    z-index: 1;
+    border: 1px solid rgba(255, 248, 226, 0.72);
+    content: "";
+    pointer-events: none;
+}
+
+.inside-left-ornament.photo-keepsake::after {
+    inset: 9px;
+    border: 0;
+    background:
+        linear-gradient(#f8e6b5, #f8e6b5) left top / 18px 1px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) left top / 1px 18px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) right top / 18px 1px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) right top / 1px 18px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) left bottom / 18px 1px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) left bottom / 1px 18px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) right bottom / 18px 1px no-repeat,
+        linear-gradient(#f8e6b5, #f8e6b5) right bottom / 1px 18px no-repeat;
+    filter: drop-shadow(0 1px 1px rgba(43, 29, 17, 0.5));
+}
+
+.photo-upload-empty {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.photo-caption {
+    max-width: 360px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(12px, 1.25vw, 16px);
+    line-height: 1.55;
+    color: #75573a;
+}
+
+.photo-upload-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 207, 106, 0.55);
+    background: #b82530;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.saved-photo {
+    display: block;
+    width: calc(100% - 28px);
+    height: calc(100% - 28px);
+    margin: 14px;
+    object-fit: cover;
+    border: 4px solid #fff8e8;
+    border-radius: 2px;
+    outline: 1px solid #b48b4e;
+    outline-offset: -7px;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.72),
+        0 8px 18px rgba(64, 42, 24, 0.3);
+}
+
+.photo-frame-ornament {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1px 1px rgba(54, 37, 21, 0.45));
+    pointer-events: none;
+}
+
+.remove-photo-btn {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(44, 21, 18, 0.72);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.left-flake {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.left-quote {
+    font-family: 'Lora', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Flippable Inner Leaves (Leaf 1, Leaf 2, Leaf 3) */
+.book-leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 1.05s cubic-bezier(0.32, 0.88, 0.36, 1);
+}
+
+.leaf-1 {
+    z-index: 4;
+    transform: translateZ(3px) rotateY(0deg);
+    -webkit-transform: translateZ(3px) rotateY(0deg);
+}
+
+.leaf-2 {
+    z-index: 3;
+    transform: translateZ(2px) rotateY(0deg);
+    -webkit-transform: translateZ(2px) rotateY(0deg);
+}
+
+.leaf-3 {
+    z-index: 2;
+    transform: translateZ(1px) rotateY(0deg);
+    -webkit-transform: translateZ(1px) rotateY(0deg);
+}
+
+.leaf-1.page-turned {
+    z-index: 3;
+    transform: translateZ(2px) rotateY(-180deg);
+    -webkit-transform: translateZ(2px) rotateY(-180deg);
+}
+
+.leaf-2.page-turned {
+    z-index: 4;
+    transform: translateZ(3px) rotateY(-180deg);
+    -webkit-transform: translateZ(3px) rotateY(-180deg);
+}
+
+.leaf-3.page-turned {
+    z-index: 5;
+    transform: translateZ(4px) rotateY(-180deg);
+    -webkit-transform: translateZ(4px) rotateY(-180deg);
+}
+
+.leaf-front,
+.leaf-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 3px;
+}
+
+.leaf-front {
+    transform: translateZ(0.1px);
+    -webkit-transform: translateZ(0.1px);
+}
+
+.leaf-back {
+    transform: rotateY(180deg) translateZ(0.1px);
+    -webkit-transform: rotateY(180deg) translateZ(0.1px);
+}
+
+.book-cover-inside::before,
+.leaf-front::before,
+.leaf-back::before,
+.book-inside-right::before {
+    position: absolute;
+    inset: 12px;
+    z-index: 1;
+    border: 1px solid rgba(184, 137, 65, 0.78);
+    border-radius: 2px;
+    background:
+        linear-gradient(#d0ad69, #d0ad69) left top / 25px 2px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) left top / 2px 25px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) right top / 25px 2px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) right top / 2px 25px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) left bottom / 25px 2px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) left bottom / 2px 25px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) right bottom / 25px 2px no-repeat,
+        linear-gradient(#d0ad69, #d0ad69) right bottom / 2px 25px no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+.page-art-library {
+    display: none;
+}
+
+.page-corner-art {
+    position: absolute;
+    z-index: 2;
+    width: 58px;
+    height: 58px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 2px rgba(48, 34, 20, 0.3));
+    pointer-events: none;
+}
+
+.art-top-right {
+    top: 16px;
+    right: 17px;
+}
+
+.art-bottom-left {
+    bottom: 15px;
+    left: 16px;
+    transform: rotate(-8deg);
+}
+
+.art-bottom-right {
+    right: 14px;
+    bottom: 13px;
+    width: 64px;
+    height: 64px;
+}
+
+.cover-art {
+    top: 8px;
+    left: 8px;
+    width: 34px;
+    height: 34px;
+    opacity: 0.88;
+}
+
+.letter-page-front .art-top-right {
+    top: 17px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+}
+
+.letter-page-front .art-bottom-left {
+    bottom: 13px;
+    left: 13px;
+    width: 52px;
+    height: 52px;
+    opacity: 0.82;
+}
+
+.middle-page-front .art-bottom-left,
+.theme-wine-back .art-bottom-left,
+.theme-blush-front .art-bottom-left,
+.theme-pine-back .art-bottom-left {
+    width: 66px;
+    height: 66px;
+}
+
+.extra-page-content {
+    position: relative;
+    z-index: 3;
+}
+
+.right-page-inner {
+    z-index: 3;
+}
+
+.middle-page-front,
+.theme-blush-front {
+    background:
+        radial-gradient(circle at 78% 18%, rgba(244, 207, 106, 0.22), transparent 18%),
+        linear-gradient(145deg, #f5f0e7 0%, #e8e1d4 100%);
+    box-shadow:
+        inset 12px 0 22px rgba(77, 50, 42, 0.1),
+        5px 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.theme-blush-front {
+    background:
+        radial-gradient(circle at 22% 82%, rgba(210, 120, 110, 0.12), transparent 24%),
+        linear-gradient(145deg, #f7efe8 0%, #eaded4 100%);
+}
+
+.middle-page-back {
+    background:
+        linear-gradient(90deg, #7f9a8c 0%, #93aa9e 18%, #b8c7b8 100%);
+    box-shadow:
+        inset -16px 0 32px rgba(40, 65, 55, 0.22),
+        -8px 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.theme-wine-back {
+    background:
+        linear-gradient(90deg, #752f37 0%, #8e3e47 22%, #a8545d 100%);
+    box-shadow:
+        inset -16px 0 32px rgba(45, 12, 16, 0.28),
+        -8px 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.theme-pine-back {
+    background:
+        linear-gradient(90deg, #1b4338 0%, #275a4c 22%, #3a7564 100%);
+    box-shadow:
+        inset -16px 0 32px rgba(10, 30, 24, 0.28),
+        -8px 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.letter-page-front {
+    background: linear-gradient(90deg, #b8b6b0 0%, #dcdad4 10%, #eae8e2 40%, #d8d5ce 100%);
+    box-shadow:
+        inset 14px 0 24px rgba(0, 0, 0, 0.14),
+        6px 18px 44px rgba(0, 0, 0, 0.42);
+    padding: 20px 20px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink);
+}
+
+.gold-flake {
+    color: #d39f3b;
+}
+
+.inline-next-btn {
+    margin-top: 0;
+    padding: 5px 11px;
+    font-size: 11px;
+}
+
+.extra-page-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 22px;
+    text-align: center;
+    color: #33443f;
+    overflow: hidden;
+}
+
+.extra-page-content > *,
+.signature-only-wrap > *,
+.right-page-inner > * {
+    overflow-wrap: anywhere;
+}
+
+.extra-page-flake {
+    color: #9cb3aa;
+    font-size: clamp(20px, 2.5vw, 28px);
+    margin-bottom: 4px;
+}
+
+.extra-page-eyebrow {
+    color: #a6242c;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.extra-page-content h2 {
+    margin: 6px 0 10px;
+    font-family: 'Dancing Script', Georgia, serif;
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.02;
+    color: #ad2630;
+}
+
+.extra-page-content > p:not(.extra-page-eyebrow) {
+    max-width: 245px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(11.5px, 1.15vw, 13.5px);
+    line-height: 1.55;
+}
+
+.page-turn-btn {
+    margin-top: 12px;
+    padding: 7px 14px;
+    border: 1px solid rgba(166, 36, 44, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: #9e222a;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.page-turn-btn span {
+    margin-left: 4px;
+}
+
+.page-turn-btn:hover {
+    background: #9e222a;
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+.back-turn-btn {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff6df;
+}
+
+.back-turn-btn span {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.back-turn-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transform: translateX(-2px);
+}
+
+.back-content {
+    color: #f8f2df;
+}
+
+.back-stars {
+    color: #f4cf6a;
+    margin-bottom: 10px;
+}
+
+.back-content h3 {
+    font-family: 'Dancing Script', Georgia, serif;
+    font-size: clamp(24px, 2.8vw, 34px);
+    line-height: 1.15;
+}
+
+.back-content > p {
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Final Right Page (Signature Only) */
+.book-inside-right {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: translateZ(0px);
+    border-radius: 3px;
+    background: linear-gradient(90deg, #b8b6b0 0%, #dcdad4 10%, #eae8e2 40%, #d8d5ce 100%);
+    box-shadow:
+        inset 14px 0 24px rgba(0, 0, 0, 0.14),
+        6px 18px 44px rgba(0, 0, 0, 0.42);
+    padding: 24px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+}
+
+.signature-only-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    text-align: center;
+}
+
+.signature-only-heading {
+    max-width: 100%;
+    color: #782f38;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(22px, 2.7vw, 32px);
+    line-height: 1.15;
+}
+
+.signature-only-message {
+    max-width: 100%;
+    color: #493a32;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(12px, 1.25vw, 15px);
+    line-height: 1.6;
+}
+
+.signature-only-name {
+    position: absolute;
+    right: 28px;
+    bottom: 24px;
+    z-index: 3;
+    max-width: 55%;
+    font-family: 'Dancing Script', Georgia, serif;
+    font-size: clamp(14px, 1.5vw, 18px);
+    font-weight: 700;
+    color: #9e222a;
+    line-height: 1.2;
+    word-break: break-word;
+    text-align: right;
+    transform: rotate(-4deg);
+}
+
+.signature-close-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.4s, background 0.2s ease, transform 0.2s ease;
+}
+
+.book-card.open .signature-close-btn {
+    opacity: 0.85;
+    pointer-events: auto;
+}
+
+.signature-close-btn:hover {
+    opacity: 1;
+}
+
+.right-page-inner {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(158, 34, 42, 0.25) transparent;
+}
+
+ .right-page-inner .page-turn-btn {
+    display: block;
+    margin-inline: auto;
+}
+
+.right-page-inner::-webkit-scrollbar {
+    width: 4px;
+}
+
+.right-page-inner::-webkit-scrollbar-thumb {
+    background: rgba(158, 34, 42, 0.25);
+    border-radius: 999px;
+}
+
+.inside-heading {
+    font-family: 'Amatic SC', Georgia, serif;
+    font-size: clamp(24px, 2.7vw, 33px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c2312a;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.inside-recipient {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(13px, 1.25vw, 15px);
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.inside-recipient strong {
+    color: #a6242c;
+}
+
+.inside-message {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(12px, 1.15vw, 14px);
+    line-height: 1.52;
+    color: #1f2d38;
+    white-space: pre-line;
+    min-height: 84px;
+}
+
+.inside-signature {
+    margin-top: 8px;
+    text-align: right;
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(12px, 1.15vw, 13.5px);
+    line-height: 1.4;
+    color: #1f2d38;
+}
+
+.inside-signature strong {
+    color: #9e222a;
+}
+
+.inside-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(45, 58, 68, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.55s;
+}
+
+.book-card.open .inside-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mini-action-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(40, 56, 68, 0.25);
+    background: rgba(255, 255, 255, 0.65);
+    color: #253440;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mini-action-btn:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.mini-action-btn.close-inline {
+    background: #b82530;
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* =====================================
+   PERSONALIZATION MODAL
+===================================== */
+
+.customizer-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(22, 10, 10, 0.72);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.customizer-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.customizer-panel {
+    width: min(470px, 100%);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 24px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #4b2421, #2e1513);
+    border: 1px solid rgba(244, 207, 106, 0.4);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+}
+
+.customizer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.customizer-head h3 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.modal-close-x {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.customizer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f4dedb;
+}
+
+.field-group input,
+.field-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(0, 0, 0, 0.24);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    resize: vertical;
+    outline: none;
+}
+
+.field-group input:focus,
+.field-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.preset-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 12px;
+    color: #e6cbc8;
+}
+
+.preset-chip {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 207, 106, 0.4);
+    background: rgba(244, 207, 106, 0.14);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.customizer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1 1 170px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary {
+    border: none;
+    background: linear-gradient(135deg, #f6d578, #d29c3a);
+    color: #241407;
+}
+
+.btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.copy-feedback {
+    min-height: 18px;
+    font-size: 12px;
+    color: #9bf3c9;
+    text-align: center;
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 768px) and (orientation: portrait) {
+    .rotate-prompt {
+        display: flex;
+    }
+
+    .top-bar,
+    .card-stage,
+    #snowCanvas,
+    #fireworkCanvas,
+    .customizer-modal {
+        visibility: hidden;
+    }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+    body.landscape-fallback .christmas-scene,
+    body.landscape-fallback #snowCanvas,
+    body.landscape-fallback #fireworkCanvas,
+    body.landscape-fallback .card-stage {
+        position: fixed;
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: 100vh;
+        width: 100dvh;
+        height: 100vw;
+        min-height: 0;
+        transform: translate(-50%, -50%) rotate(90deg);
+        transform-origin: center;
+        visibility: visible;
+    }
+
+    body.landscape-fallback .christmas-scene {
+        z-index: 0;
+    }
+
+    body.landscape-fallback #snowCanvas {
+        z-index: 4;
+    }
+
+    body.landscape-fallback #fireworkCanvas {
+        z-index: 8;
+    }
+
+    body.landscape-fallback .top-bar {
+        z-index: 10;
+        padding: 8px 12px;
+        justify-content: flex-start;
+    }
+
+    body.landscape-fallback .brand {
+        display: none;
+    }
+
+    body.landscape-fallback .header-actions {
+        gap: 5px;
+        justify-content: flex-start;
+    }
+
+    body.landscape-fallback .pill-btn {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    body.landscape-fallback .card-stage {
+        z-index: 3;
+        padding: 48px 12px 12px;
+    }
+
+    body.landscape-fallback .book-card {
+        width: min(38vh, 58vw, 260px);
+        height: auto;
+        aspect-ratio: 335 / 455;
+    }
+
+    body.landscape-fallback .book-card.open {
+        transform: translateX(42%) rotate(-6deg);
+    }
+
+    body.landscape-fallback .letter-page-front,
+    body.landscape-fallback .book-inside-right {
+        padding: 14px 14px 8px 16px;
+    }
+
+    body.landscape-fallback .inside-heading {
+        margin-bottom: 5px;
+        font-size: 17px;
+        letter-spacing: 0.3px;
+    }
+
+    body.landscape-fallback .inside-recipient {
+        margin-bottom: 3px;
+        font-size: 13px;
+    }
+
+    body.landscape-fallback .inside-message {
+        min-height: 0;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    body.landscape-fallback .inside-signature {
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    body.landscape-fallback .signature-only-wrap {
+        gap: 8px;
+    }
+
+    body.landscape-fallback .signature-only-heading {
+        font-size: 21px;
+    }
+
+    body.landscape-fallback .signature-only-message {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    body.landscape-fallback .signature-only-name {
+        font-size: 13px;
+    }
+
+    body.landscape-fallback .extra-page-content {
+        padding: 14px 16px;
+    }
+
+    body.landscape-fallback .extra-page-flake {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    body.landscape-fallback .extra-page-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    body.landscape-fallback .extra-page-content h2 {
+        margin: 4px 0 6px;
+        font-size: 22px;
+        line-height: 1.05;
+    }
+
+    body.landscape-fallback .extra-page-content > p:not(.extra-page-eyebrow) {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    body.landscape-fallback .back-content h3 {
+        font-size: 21px;
+        line-height: 1.1;
+    }
+
+    body.landscape-fallback .back-content > p {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    body.landscape-fallback .page-turn-btn {
+        margin-top: 7px;
+        padding: 4px 9px;
+        font-size: 11px;
+    }
+
+    body.landscape-fallback .rotate-prompt {
+        display: none;
+    }
+
+    body.landscape-fallback .customizer-modal {
+        visibility: hidden;
+    }
+}
+
+body.fullscreen-fallback .card-stage {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+body.fullscreen-fallback .book-card.open {
+    transform: translateX(42%) rotate(-6deg);
+}
+
+@media (max-width: 900px) and (orientation: landscape),
+       (orientation: landscape) and (any-pointer: coarse) {
+    .top-bar {
+        padding: 8px 12px;
+        justify-content: flex-start;
+    }
+
+    .brand {
+        display: none;
+    }
+
+    .header-actions {
+        gap: 5px;
+    }
+
+    .pill-btn {
+        padding: 6px 9px;
+        font-size: 10.5px;
+    }
+
+    .card-stage {
+        padding: 54px 12px 18px;
+    }
+
+    .book-card {
+        width: min(38vw, 58vh, 260px);
+        height: auto;
+        aspect-ratio: 335 / 455;
+    }
+
+    .book-card.open {
+        transform: translateX(42%) rotate(-6deg);
+    }
+
+    .inside-heading {
+        font-size: clamp(17px, 2.4vw, 19px);
+        margin-bottom: 5px;
+        letter-spacing: 0.3px;
+    }
+
+    .inside-recipient {
+        font-size: 13px;
+        margin-bottom: 3px;
+    }
+
+    .inside-message {
+        font-size: 14px;
+        line-height: 1.3;
+        min-height: 0;
+    }
+
+    .inside-signature {
+        margin-top: 4px;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .inside-actions {
+        padding-top: 5px;
+    }
+
+    .mini-action-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+
+    .book-inside-right,
+    .letter-page-front {
+        padding: 14px 14px 8px 16px;
+    }
+
+    .extra-page-content {
+        padding: 14px 16px;
+    }
+
+    .extra-page-flake {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .extra-page-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .extra-page-content h2 {
+        margin: 4px 0 6px;
+        font-size: clamp(22px, 3vw, 24px);
+        line-height: 1.05;
+    }
+
+    .extra-page-content > p:not(.extra-page-eyebrow) {
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .back-content h3 {
+        font-size: clamp(21px, 2.8vw, 23px);
+        line-height: 1.1;
+    }
+
+    .back-content > p {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.3;
+    }
+
+    .page-turn-btn {
+        margin-top: 7px;
+        padding: 4px 9px;
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 769px) {
+    .book-card {
+        width: min(30vw, 56vh, 355px);
+        height: auto;
+        aspect-ratio: 335 / 455;
+    }
+}
+
+@media (max-height: 500px) {
+    .book-card.open {
+        transform: translateX(46%) scale(0.84) rotate(-6deg);
+    }
+
+    .card-stage {
+        padding-top: 48px;
+        padding-bottom: 12px;
+    }
+}
+
+@media (max-height: 600px) {
+    .cover-christmas {
+        font-size: clamp(36px, 8vh, 46px);
+    }
+}
+
+@media (max-width: 900px) and (orientation: landscape),
+       (orientation: landscape) and (any-pointer: coarse) {
+    .book-card {
+        width: min(38vw, 58vh, 260px);
+        height: auto;
+        aspect-ratio: 335 / 455;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
